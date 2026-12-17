@@ -195,3 +195,25 @@ document.getElementById("year").textContent =
   new Date().getFullYear();
 
 renderGames();
+<div id="games-container"></div>const newGame = {
+    name: "Fears to Fathom: Home Alone",
+    category: "Horror",
+    price: "FREE",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1671340/header.jpg",
+    link: "https://store.steampowered.com/app/1671340/Fears_to_Fathom__Home_Alone/"
+};
+
+const gameCard = `
+<div class="game-card">
+    <img src="${newGame.image}" alt="${newGame.name}">
+    <h2>${newGame.name}</h2>
+    <p>Category: ${newGame.category}</p>
+    <h3>🟢 ${newGame.price}</h3>
+    <a href="${newGame.link}" target="_blank">
+        <button>Download Game</button>
+    </a>
+</div>
+`;
+
+document.getElementById("games-container")
+    .insertAdjacentHTML("beforeend", gameCard);https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1671340/header.jpg
