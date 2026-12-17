@@ -57,3 +57,141 @@ const games = [
     name: "Brawlhalla",
     category: "Action",
     tag:
+const games = [
+  {
+    name: "Counter-Strike 2",
+    category: "Action",
+    tag: "FPS",
+    desc: "Competitive multiplayer shooting game.",
+    label: "CS2",
+    art: "linear-gradient(135deg,#263746,#d18b43)",
+    url: "https://store.steampowered.com/app/730/"
+  },
+  {
+    name: "Dota 2",
+    category: "Strategy",
+    tag: "MOBA",
+    desc: "A popular multiplayer strategy game.",
+    label: "DOTA 2",
+    art: "linear-gradient(135deg,#641e16,#d35400)",
+    url: "https://store.steampowered.com/app/570/"
+  },
+  {
+    name: "The Sims 4",
+    category: "Strategy",
+    tag: "Simulation",
+    desc: "Create people and build your dream life.",
+    label: "THE SIMS 4",
+    art: "linear-gradient(135deg,#117864,#58d68d)",
+    url: "https://www.ea.com/games/the-sims/the-sims-4"
+  },
+  {
+    name: "Trackmania",
+    category: "Racing",
+    tag: "Racing",
+    desc: "High-speed racing and challenging tracks.",
+    label: "TRACKMANIA",
+    art: "linear-gradient(135deg,#154360,#3498db)",
+    url: "https://store.steampowered.com/app/2225070/"
+  },
+  {
+    name: "PUBG Battlegrounds",
+    category: "Battle Royale",
+    tag: "Battle Royale",
+    desc: "Fight to survive and become the last player.",
+    label: "PUBG",
+    art: "linear-gradient(135deg,#784212,#f5b041)",
+    url: "https://store.steampowered.com/app/578080/"
+  },
+  {
+    name: "Warframe",
+    category: "Action",
+    tag: "Action",
+    desc: "Fast-paced sci-fi action adventure.",
+    label: "WARFRAME",
+    art: "linear-gradient(135deg,#17202a,#85929e)",
+    url: "https://store.steampowered.com/app/230410/"
+  },
+  {
+    name: "Brawlhalla",
+    category: "Action",
+    tag: "Fighting",
+    desc: "Free-to-play platform fighting game.",
+    label: "BRAWLHALLA",
+    art: "linear-gradient(135deg,#512e5f,#af7ac5)",
+    url: "https://store.steampowered.com/app/291550/"
+  },
+  {
+    name: "The Front",
+    category: "Action",
+    tag: "Survival",
+    desc: "Open-world survival, crafting and building game.",
+    label: "THE FRONT",
+    art: "linear-gradient(135deg,#253b30,#98734b)",
+    url: "https://store.steampowered.com/app/2285150/"
+  }
+];
+
+const gameGrid = document.getElementById("gameGrid");
+const searchInput = document.getElementById("searchInput");
+const resultCount = document.getElementById("resultCount");
+
+let activeFilter = "All";
+
+function renderGames() {
+  const searchText = searchInput.value.toLowerCase().trim();
+
+  const filteredGames = games.filter(game => {
+    const matchesSearch =
+      game.name.toLowerCase().includes(searchText) ||
+      game.category.toLowerCase().includes(searchText) ||
+      game.tag.toLowerCase().includes(searchText) ||
+      game.desc.toLowerCase().includes(searchText);
+
+    const matchesCategory =
+      activeFilter === "All" || game.category === activeFilter;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  resultCount.textContent = `${filteredGames.length} Games Found`;
+
+  if (filteredGames.length === 0) {
+    gameGrid.innerHTML = "<h3>No Results Found 😕</h3>";
+    return;
+  }
+
+  gameGrid.innerHTML = filteredGames.map(game => `
+    <div class="game-card">
+      <div class="game-art" style="background:${game.art}">
+        <span>${game.label}</span>
+      </div>
+
+      <div class="game-info">
+        <h3>${game.name}</h3>
+        <p>${game.desc}</p>
+        <small>${game.category} • ${game.tag}</small>
+        <a href="${game.url}" target="_blank" rel="noopener noreferrer">
+          View Game
+        </a>
+      </div>
+    </div>
+  `).join("");
+}
+
+searchInput.addEventListener("input", renderGames);
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelector(".filter.active")?.classList.remove("active");
+    button.classList.add("active");
+
+    activeFilter = button.dataset.filter;
+    renderGames();
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+renderGames();
