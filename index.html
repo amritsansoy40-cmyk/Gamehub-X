@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Discover free-to-play PC games and download them from official stores.">
+  <title>GAMEHUB X — Free PC Games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="GameHub X home"><span class="brand-mark">G</span> GAMEHUB <b>X</b></a>
+    <a class="nav-link" href="#stores">Official stores ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR NEXT GAME STARTS HERE</p>
+        <h1>PLAY MORE.<br><span>PAY LESS.</span></h1>
+        <p class="intro">Discover free PC games and get them from trusted, official download pages.</p>
+        <a class="primary-btn" href="#games">Explore free games <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="gamepad">⌁</div><div class="hero-tag">100%<small>FREE PICKS</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Free PC Games</h2></div>
+        <span class="result-count" id="resultCount">8 games</span>
+      </div>
+      <div class="toolbar">
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games"></label>
+        <div class="filters" role="group" aria-label="Filter by category">
+          <button class="filter active" data-filter="All">All</button>
+          <button class="filter" data-filter="Action">Action</button>
+          <button class="filter" data-filter="Racing">Racing</button>
+          <button class="filter" data-filter="Battle Royale">Battle Royale</button>
+          <button class="filter" data-filter="Strategy">Strategy</button>
+        </div>
+      </div>
+      <div class="game-grid" id="gameGrid" aria-live="polite"></div>
+      <p class="disclaimer">Game availability, system requirements and free offers can change. Check each official store page before downloading.</p>
+    </section>
+
+    <section class="stores section" id="stores">
+      <p class="eyebrow">SAFE DOWNLOADS</p>
+      <h2>Get games from official stores</h2>
+      <div class="store-grid">
+        <a href="https://store.steampowered.com/genre/Free%20to%20Play/" target="_blank" rel="noopener noreferrer"><strong>Steam</strong><span>Free-to-play games ↗</span></a>
+        <a href="https://store.epicgames.com/en-US/free-games" target="_blank" rel="noopener noreferrer"><strong>Epic Games</strong><span>Free games ↗</span></a>
+        <a href="https://itch.io/games/free" target="_blank" rel="noopener noreferrer"><strong>itch.io</strong><span>Free indie games ↗</span></a>
+        <a href="https://www.gog.com/en/games?priceRange=0,0" target="_blank" rel="noopener noreferrer"><strong>GOG</strong><span>Free games ↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">G</span> GAMEHUB <b>X</b></a><p>Fan-made game discovery site. Not affiliated with any game publisher or store.</p><span>© <span id="year"></span> GAMEHUB X</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
